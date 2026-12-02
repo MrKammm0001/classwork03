@@ -7,7 +7,52 @@
 int compare_files(  FILE *file_1, FILE *file_2, 
                     char *line_1, char *line_2, int *line_number )
 {
-    // TODO: write your code here
+int compare_files(  FILE *file_1, FILE *file_2,
+                    char *line_1, char *line_2, int *line_number )
+{
+    char *read_1;
+    char *read_2;
+
+    if (file_1 == NULL || file_2 == NULL)
+    {
+        return -1;
+    }
+
+    *line_number = 1;
+
+    while (1)
+    {
+        read_1 = fgets(line_1, MAX_LINE_LEN, file_1);
+        read_2 = fgets(line_2, MAX_LINE_LEN, file_2);
+
+        // Both files reached the end at the same time -> identical
+        if (read_1 == NULL && read_2 == NULL)
+        {
+            return 0;
+        }
+
+        // One file ended earlier -> the missing line counts as empty
+        if (read_1 == NULL)
+        {
+            line_1[0] = '\0';
+            return 1;
+        }
+
+        if (read_2 == NULL)
+        {
+            line_2[0] = '\0';
+            return 1;
+        }
+
+        // Same pair of lines -> move on to the next line
+        if (strcmp(line_1, line_2) != 0)
+        {
+            return 1;
+        }
+
+        (*line_number)++;
+    }
+}
 }
 
 // DO NOT change the code below
